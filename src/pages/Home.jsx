@@ -80,6 +80,13 @@ export default function Home() {
                 onSelect={(jb) => {
                   setSelected(jb);
                   setLogs([]);
+                  try {
+                    const sock = getSocket() || connectSocket();
+                    if (sock && jb?.id) {
+                      console.log(`[home] join existing job:${jb.id}`);
+                      sock.emit("joinJob", { jobId: jb.id });
+                    }
+                  } catch {}
                 }}
               />
             ))}
